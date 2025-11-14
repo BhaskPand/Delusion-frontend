@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation • DeLusion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="DAI.png" alt="DeLusion Logo" />
+        </div>
+        <nav>
+            <a href="chat.html">CHAT</a>
+            <a href="features.html">FEATURES</a>
+            <a href="docs.html">DOCS</a>
+            <a href="index.html#about">ABOUT US</a>
+        </nav>
+        <a class="btn-signing" href="signin.html">SIGN IN</a>
+    </header>
+
+    <main>
+        <section class="docs-hero">
+            <div class="docs-container">
+                <div class="tag-box">DOCUMENTATION</div>
+                <h1>DeLusion API & Integration Guide</h1>
+                <p class="docs-subtitle">See beyond the illusion. Complete documentation for integrating real-time deepfake, scam, and impersonation detection into your platform.</p>
+            </div>
+        </section>
+
+        <section class="docs-content">
+            <div class="docs-grid">
+                <aside class="docs-sidebar">
+                    <nav class="docs-nav">
+                        <a href="#getting-started" class="docs-nav-link">Getting Started</a>
+                        <a href="#features" class="docs-nav-link">Features Overview</a>
+                        <a href="#api" class="docs-nav-link">API Reference</a>
+                        <a href="#integrations" class="docs-nav-link">Platform Integrations</a>
+                        <a href="#use-cases" class="docs-nav-link">Use Cases</a>
+                        <a href="#best-practices" class="docs-nav-link">Best Practices</a>
+                        <a href="#faq" class="docs-nav-link">FAQ</a>
+                    </nav>
+                </aside>
+
+                <div class="docs-main">
+                    <section id="getting-started" class="docs-section">
+                        <h2>Getting Started</h2>
+                        <p>DeLusion provides real-time detection of deepfakes, scams, and impersonations across images, videos, audio, and profiles. Get started by integrating our API into your platform.</p>
+                        
+                        <h3>Quick Start</h3>
+                        <div class="docs-code-block">
+                            <pre><code>import { DeLusionClient } from '@delusion/sdk';
+
+const client = new DeLusionClient({
+  apiKey: 'your-api-key',
+  environment: 'production'
+});
+
+// Detect deepfake in image
+const result = await client.detect({
+  type: 'image',
+  source: imageFile
+});</code></pre>
+                        </div>
+
+                        <h3>Authentication</h3>
+                        <p>All API requests require authentication using your API key. Include it in the request header:</p>
+                        <div class="docs-code-block">
+                            <pre><code>Authorization: Bearer your-api-key</code></pre>
+                        </div>
+                    </section>
+
+                    <section id="features" class="docs-section">
+                        <h2>Features Overview</h2>
+                        
+                        <div class="docs-feature-card">
+                            <h3>Deepfake & Anomaly Detection</h3>
+                            <p>Advanced AI models detect micro-expression drift, lighting inconsistencies, lip-sync errors, and voiceprint anomalies in real-time.</p>
+                            <ul>
+                                <li><strong>Image Analysis:</strong> Facial manipulation detection, synthetic content identification</li>
+                                <li><strong>Video Analysis:</strong> Temporal consistency checks, frame-by-frame anomaly detection</li>
+                                <li><strong>Audio Analysis:</strong> Voice cloning detection, synthetic speech identification</li>
+                            </ul>
+                        </div>
+
+                        <div class="docs-feature-card">
+                            <h3>Scam Intent Analysis</h3>
+                            <p>Linguistic pattern analysis identifies persuasion techniques, urgency flags, and social engineering cues.</p>
+                            <ul>
+                                <li><strong>Text Analysis:</strong> Sentiment analysis, urgency detection, persuasion pattern recognition</li>
+                                <li><strong>Profile Verification:</strong> Account authenticity scoring, impersonation detection</li>
+                                <li><strong>Trust Scoring:</strong> Real-time risk assessment with transparent scoring</li>
+                            </ul>
+                        </div>
+
+                        <div class="docs-feature-card">
+                            <h3>Universal Coverage</h3>
+                            <p>Support for all media formats and platforms with instant cross-media detection.</p>
+                            <ul>
+                                <li><strong>Formats:</strong> Images, videos, audio messages, PDFs, posts, direct messages</li>
+                                <li><strong>Platforms:</strong> Social media APIs, messaging platforms, content management systems</li>
+                                <li><strong>Real-time Processing:</strong> Sub-second detection with automated reporting</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section id="api" class="docs-section">
+                        <h2>API Reference</h2>
+                        
+                        <h3>Detection Endpoint</h3>
+                        <div class="docs-code-block">
+                            <pre><code>POST /api/v1/detect
+Content-Type: multipart/form-data
+
+{
+  "type": "image" | "video" | "audio" | "profile",
+  "source": File,
+  "options": {
+    "confidence_threshold": 0.85,
+    "return_analysis": true
+  }
+}</code></pre>
+                        </div>
+
+                        <h3>Response Format</h3>
+                        <div class="docs-code-block">
+                            <pre><code>{
+  "detection_id": "det_abc123",
+  "type": "image",
+  "risk_score": 0.92,
+  "confidence": 0.98,
+  "analysis": {
+    "is_deepfake": true,
+    "anomalies": ["micro-expression_drift", "lighting_inconsistency"],
+    "trust_score": 0.08
+  },
+  "recommendations": ["flag_content", "report_user"],
+  "timestamp": "2025-01-15T10:30:00Z"
+}</code></pre>
+                        </div>
+
+                        <h3>Trust Score Endpoint</h3>
+                        <div class="docs-code-block">
+                            <pre><code>GET /api/v1/trust-score/{profile_id}
+
+Response:
+{
+  "profile_id": "user_xyz789",
+  "trust_score": 0.75,
+  "factors": {
+    "account_age": 0.9,
+    "verification_status": 0.8,
+    "content_history": 0.7,
+    "reported_incidents": 0.5
+  },
+  "recommendations": ["verify_identity", "review_recent_content"]
+}</code></pre>
+                        </div>
+                    </section>
+
+                    <section id="integrations" class="docs-section">
+                        <h2>Platform Integrations</h2>
+                        
+                        <div class="docs-use-case">
+                            <h3>Social Media APIs</h3>
+                            <p>Integrate with major social platforms for instant takedown requests, evidence packaging, and case ID tracking.</p>
+                            <ul>
+                                <li>Twitter/X API integration</li>
+                                <li>Facebook/Meta Graph API</li>
+                                <li>Instagram Content API</li>
+                                <li>LinkedIn API integration</li>
+                            </ul>
+                        </div>
+
+                        <div class="docs-use-case">
+                            <h3>Messaging Platforms</h3>
+                            <p>Real-time detection for direct messages, group chats, and media sharing.</p>
+                            <ul>
+                                <li>WhatsApp Business API</li>
+                                <li>Telegram Bot API</li>
+                                <li>Discord Webhooks</li>
+                                <li>Slack Integration</li>
+                            </ul>
+                        </div>
+
+                        <div class="docs-use-case">
+                            <h3>Content Management Systems</h3>
+                            <p>Automated content moderation for CMS platforms with customizable rules and workflows.</p>
+                            <ul>
+                                <li>WordPress Plugin</li>
+                                <li>Drupal Module</li>
+                                <li>Custom CMS APIs</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section id="use-cases" class="docs-section">
+                        <h2>Use Cases</h2>
+                        
+                        <div class="docs-use-case">
+                            <h3>Educational Institutions</h3>
+                            <p>Protect students and staff from deepfake content, scam attempts, and impersonation. Real-time risk heatmaps visualize current threats on campus.</p>
+                        </div>
+
+                        <div class="docs-use-case">
+                            <h3>Enterprise Security</h3>
+                            <p>Corporate identity protection, executive impersonation detection, and brand reputation management.</p>
+                        </div>
+
+                        <div class="docs-use-case">
+                            <h3>Content Platforms</h3>
+                            <p>Automated content moderation, user verification, and trust scoring for platforms hosting user-generated content.</p>
+                        </div>
+
+                        <div class="docs-use-case">
+                            <h3>Celebrity & Public Figures</h3>
+                            <p>Automatic recognition and flagging of fake celebrity content with direct notifications to verified accounts and platforms.</p>
+                        </div>
+                    </section>
+
+                    <section id="best-practices" class="docs-section">
+                        <h2>Best Practices</h2>
+                        
+                        <h3>Privacy-First Analysis</h3>
+                        <p>DeLusion is designed with privacy in mind. All analysis is performed with transparent controls and user consent mechanisms.</p>
+                        <ul>
+                            <li>Always obtain user consent before analyzing content</li>
+                            <li>Provide clear explanations of detection results</li>
+                            <li>Implement user controls for data retention</li>
+                            <li>Follow GDPR and CCPA compliance guidelines</li>
+                        </ul>
+
+                        <h3>Performance Optimization</h3>
+                        <ul>
+                            <li>Use webhooks for asynchronous processing of large files</li>
+                            <li>Implement caching for repeated profile checks</li>
+                            <li>Batch requests when processing multiple items</li>
+                            <li>Monitor API rate limits and implement backoff strategies</li>
+                        </ul>
+
+                        <h3>Error Handling</h3>
+                        <ul>
+                            <li>Always check response status codes</li>
+                            <li>Implement retry logic for transient failures</li>
+                            <li>Log errors for debugging and monitoring</li>
+                            <li>Provide fallback mechanisms for API unavailability</li>
+                        </ul>
+                    </section>
+
+                    <section id="faq" class="docs-section">
+                        <h2>Frequently Asked Questions</h2>
+                        
+                        <div class="docs-faq-item">
+                            <h3>What is the detection accuracy?</h3>
+                            <p>DeLusion achieves 98.5% detection accuracy across all media formats, with real-time scanning of 2.4M+ items daily.</p>
+                        </div>
+
+                        <div class="docs-faq-item">
+                            <h3>How fast is the detection?</h3>
+                            <p>Most detections complete in under 2 seconds for images and audio, and under 10 seconds for video content.</p>
+                        </div>
+
+                        <div class="docs-faq-item">
+                            <h3>What file formats are supported?</h3>
+                            <p>We support all common image formats (JPEG, PNG, WebP), video formats (MP4, MOV, AVI), and audio formats (MP3, WAV, AAC).</p>
+                        </div>
+
+                        <div class="docs-faq-item">
+                            <h3>How does the trust score work?</h3>
+                            <p>The trust score is calculated based on multiple factors including account age, verification status, content history, and reported incidents. Scores range from 0.0 (high risk) to 1.0 (trusted).</p>
+                        </div>
+
+                        <div class="docs-faq-item">
+                            <h3>Can I customize detection thresholds?</h3>
+                            <p>Yes, you can adjust confidence thresholds and customize detection rules through the API options or dashboard settings.</p>
+                        </div>
+
+                        <div class="docs-faq-item">
+                            <h3>Is my data stored?</h3>
+                            <p>DeLusion follows a privacy-first approach. Content is analyzed in real-time and not stored unless explicitly requested. You control data retention policies.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">DAI</div>
+                <p class="footer-tagline">See beyond the illusion</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <a href="chat.html">Chat</a>
+                    <a href="docs.html">Documentation</a>
+                    <a href="index.html#about">About Us</a>
+                    <a href="#">Features</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <a href="docs.html#api">API Reference</a>
+                    <a href="docs.html#integrations">Integrations</a>
+                    <a href="docs.html#use-cases">Use Cases</a>
+                    <a href="docs.html#faq">FAQ</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="index.html#about">About</a>
+                    <a href="signin.html">Sign In</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 DeLusion. All rights reserved.</p>
+            <p class="footer-team">Team DeLusion - Protecting identity, trust, and truth</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script>
+        // Header reveal animation on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.querySelector('header');
+            if (header) {
+                setTimeout(() => {
+                    header.classList.add('revealed');
+                }, 100);
+            }
+        });
+
+        // ScrollReveal animations
+        const sr = ScrollReveal({
+            duration: 1000,
+            distance: '60px',
+            easing: 'cubic-bezier(.2,.75,.25,1)',
+            reset: false
+        });
+
+        sr.reveal('.docs-hero', { origin: 'top', delay: 150 });
+        sr.reveal('.docs-section', { origin: 'bottom', delay: 200, interval: 100 });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.docs-nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

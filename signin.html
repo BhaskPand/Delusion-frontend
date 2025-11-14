@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in • DeLusion</title>
+    <link rel="stylesheet" href="signin.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="DAI.png" alt="DeLusion Logo" />
+        </div>
+        <nav>
+            <a href="chat.html">CHAT</a>
+            <a href="features.html">FEATURES</a>
+            <a href="docs.html">DOCS</a>
+            <a href="index.html#about">ABOUT US</a>
+        </nav>
+        <a class="btn-home" href="index.html">BACK HOME</a>
+    </header>
+
+    <main>
+        <section class="auth-hero">
+            <div class="auth-copy">
+                <p class="tagline">See beyond the illusion</p>
+                <h1>Welcome back to<br>DeLusion</h1>
+                <p class="blurb">The Ultimate AI Scam, Deepfake & Impersonation Detector. Protect identity, trust, and truth with real-time cross-media detection.</p>
+            </div>
+            <div class="auth-card">
+                <h2>Sign in</h2>
+                <p class="demo-credentials">Demo access: <code>pilot@delusion.ai</code> / <code>delusion123</code></p>
+                <p class="form-error" aria-live="polite" hidden></p>
+                <form id="signin-form">
+                    <label>
+                        Email address
+                        <input type="email" name="email" placeholder="you@company.com" required>
+                    </label>
+                    <label>
+                        Password
+                        <input type="password" name="password" placeholder="••••••••" required>
+                    </label>
+                    <div class="form-meta">
+                        <label class="remember">
+                            <input type="checkbox" checked>
+                            Remember me
+                        </label>
+                        <a href="#">Forgot?</a>
+                    </div>
+                    <button type="submit" class="btn-submit">Continue</button>
+                </form>
+                <p class="signup-note">New to DeLusion? <a href="#">Create an account</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script>
+        // Header reveal animation on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.querySelector('header');
+            if (header) {
+                setTimeout(() => {
+                    header.classList.add('revealed');
+                }, 100);
+            }
+        });
+
+        // ScrollReveal animations
+        const sr = ScrollReveal({
+            duration: 1000,
+            distance: '60px',
+            easing: 'cubic-bezier(.2,.75,.25,1)',
+            reset: false
+        });
+
+        sr.reveal('.auth-copy', { origin: 'left', delay: 200 });
+        sr.reveal('.auth-card', { origin: 'right', delay: 300 });
+
+        const form = document.getElementById('signin-form');
+        const errorBox = document.querySelector('.form-error');
+        const DEMO_EMAIL = 'pilot@delusion.ai';
+        const DEMO_PASS = 'delusion123';
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const email = form.email.value.trim().toLowerCase();
+            const password = form.password.value.trim();
+
+            if (email === DEMO_EMAIL && password === DEMO_PASS) {
+                errorBox.hidden = true;
+                window.location.href = 'chat.html';
+            } else {
+                errorBox.textContent = 'Invalid credentials. Use pilot@delusion.ai / delusion123 to continue.';
+                errorBox.hidden = false;
+            }
+        });
+    </script>
+</body>
+</html>
+

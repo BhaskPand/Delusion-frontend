@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeLusion - See beyond the illusion</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.11.2/build/spline-viewer.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="DAI.png" alt="DeLusion Logo" />
+        </div>
+        <nav>
+            <a href="chat.html">CHAT</a>
+            <a href="features.html">FEATURES</a>
+            <a href="docs.html">DOCS</a>
+            <a href="#about">ABOUT US</a>
+        </nav>
+        <a class="btn-signing" href="signin.html">SIGN IN</a>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="tag-box">INTRODUCING &Delta;</div>
+                    <h1>DELUSION<br></h1>
+                    <p class="description">See beyond the illusion. The Ultimate AI Scam, Deepfake & Impersonation Detector—protecting identity, trust, and truth in real-time.</p>
+                    <div class="buttons">
+                        <a href="docs.html" class="btn-get-started">Documentation &gt;</a>
+                        <a href="chat.html" class="btn-signing-main">Launch chat &gt;</a>
+                    </div>
+                </div>
+                <div class="hero-3d">
+                    <spline-viewer url="https://prod.spline.design/a6LppqDtCznuRMV6/scene.splinecode"></spline-viewer>
+                </div>
+            </div>
+        </section>
+        <section class="about" id="about">
+            <div class="about-grid">
+                <div class="about-intro">
+                    <p class="about-kicker">See beyond the illusion</p>
+                    <h2>About DeLusion</h2>
+                    <p class="about-copy">
+                        A sleek, real-time platform that detects deepfakes, scams, and impersonations across the web and apps. 
+                        AI-generated fakes are up by 300% YOY—DeLusion protects you with instant cross-media detection, 
+                        clear risk warnings, and automated reporting.
+                    </p>
+                    <ul class="about-points">
+                        <li><span>01</span>Real-time deepfake & anomaly detection</li>
+                        <li><span>02</span>Scam intent analysis & trust scoring</li>
+                        <li><span>03</span>Universal coverage across all media formats</li>
+                    </ul>
+                </div>
+                <div class="about-cards">
+                    <div class="badge-card level">
+                        <div class="badge-label">Detection Accuracy</div>
+                        <div class="badge-value">98.5%</div>
+                        <p>Real-time scanning across images, video, audio, and profiles.</p>
+                        <div class="xp-track">
+                            <div class="xp-fill"></div>
+                            <span>Scans 2.4M / 2.5M daily</span>
+                        </div>
+                    </div>
+                    <div class="badge-card quest">
+                        <div class="badge-label">Protection Status</div>
+                        <p>Celebrity & public figure impersonation detection active.</p>
+                        <div class="quest-progress">
+                            <span>82% threats blocked</span>
+                            <div class="quest-dots">
+                                <span class="dot done"></span>
+                                <span class="dot done"></span>
+                                <span class="dot done"></span>
+                                <span class="dot done"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="badge-card loot">
+                        <div class="badge-label">Trust Score</div>
+                        <h3>Privacy-First Analysis</h3>
+                        <p>Transparent scoring, user controls, and crowdsourced verification layers.</p>
+                        <button class="badge-cta">View dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script>
+        // Header reveal animation on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.querySelector('header');
+            if (header) {
+                setTimeout(() => {
+                    header.classList.add('revealed');
+                }, 100);
+            }
+        });
+
+        const sr = ScrollReveal({
+            duration: 1000,
+            distance: '60px',
+            easing: 'cubic-bezier(.2,.75,.25,1)',
+            reset: false
+        });
+
+        sr.reveal('.hero-content', { origin: 'left', delay: 150 });
+        sr.reveal('.hero-3d', { origin: 'right', delay: 250 });
+        sr.reveal('.about-intro', { origin: 'bottom', delay: 150 });
+        sr.reveal('.about-cards', { origin: 'top', delay: 250 });
+    </script>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">DAI</div>
+                <p class="footer-tagline">See beyond the illusion</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <a href="chat.html">Chat</a>
+                    <a href="docs.html">Documentation</a>
+                    <a href="#about">About Us</a>
+                    <a href="features.html">Features</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <a href="docs.html#api">API Reference</a>
+                    <a href="docs.html#integrations">Integrations</a>
+                    <a href="docs.html#use-cases">Use Cases</a>
+                    <a href="docs.html#faq">FAQ</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#about">About</a>
+                    <a href="signin.html">Sign In</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 DeLusion. All rights reserved.</p>
+            <p class="footer-team">Team DeLusion - Protecting identity, trust, and truth</p>
+        </div>
+    </footer>
+</body>
+</html>
